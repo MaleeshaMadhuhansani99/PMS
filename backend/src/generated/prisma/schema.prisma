@@ -7,3 +7,59 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model Organization {
+  id String @id @default(uuid())
+
+  name          String
+  address       String
+  province      String
+  employeeCount Int
+
+  createdAt DateTime @default(now())
+
+  users       User[]
+  invitations Invitation[]
+}
+
+model Invitation {
+  id String @id @default(uuid())
+
+  email String
+  token String @unique
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  role UserRole
+
+  expiresAt DateTime
+
+  isUsed Boolean @default(false)
+
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id String @id @default(uuid())
+
+  firstName String
+  lastName  String
+
+  email    String @unique
+  password String
+
+  role UserRole
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum UserRole {
+  ADMIN
+  MANAGER
+  EMPLOYEE
+}

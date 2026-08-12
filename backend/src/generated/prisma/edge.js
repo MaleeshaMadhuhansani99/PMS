@@ -92,9 +92,57 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.OrganizationScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  address: 'address',
+  province: 'province',
+  employeeCount: 'employeeCount',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.InvitationScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  token: 'token',
+  organizationId: 'organizationId',
+  role: 'role',
+  expiresAt: 'expiresAt',
+  isUsed: 'isUsed',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.UserScalarFieldEnum = {
+  id: 'id',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  email: 'email',
+  password: 'password',
+  role: 'role',
+  organizationId: 'organizationId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+};
+
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+};
+exports.UserRole = exports.$Enums.UserRole = {
+  ADMIN: 'ADMIN',
+  MANAGER: 'MANAGER',
+  EMPLOYEE: 'EMPLOYEE'
+};
 
 exports.Prisma.ModelName = {
-
+  Organization: 'Organization',
+  Invitation: 'Invitation',
+  User: 'User'
 };
 /**
  * Create the Client
@@ -104,14 +152,14 @@ const config = {
   "clientVersion": "7.9.0",
   "engineVersion": "e922089b7d7502aff4249d5da3420f6fa55fc6ad",
   "activeProvider": "postgresql",
-  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/prisma\"\n  // previewFeatures = [\"driverAdapters\"]\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n"
+  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/prisma\"\n  // previewFeatures = [\"driverAdapters\"]\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Organization {\n  id String @id @default(uuid())\n\n  name          String\n  address       String\n  province      String\n  employeeCount Int\n\n  createdAt DateTime @default(now())\n\n  users       User[]\n  invitations Invitation[]\n}\n\nmodel Invitation {\n  id String @id @default(uuid())\n\n  email String\n  token String @unique\n\n  organizationId String\n  organization   Organization @relation(fields: [organizationId], references: [id])\n\n  role UserRole\n\n  expiresAt DateTime\n\n  isUsed Boolean @default(false)\n\n  createdAt DateTime @default(now())\n}\n\nmodel User {\n  id String @id @default(uuid())\n\n  firstName String\n  lastName  String\n\n  email    String @unique\n  password String\n\n  role UserRole\n\n  organizationId String\n  organization   Organization @relation(fields: [organizationId], references: [id])\n\n  createdAt DateTime @default(now())\n  updatedAt DateTime @updatedAt\n}\n\nenum UserRole {\n  ADMIN\n  MANAGER\n  EMPLOYEE\n}\n"
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Organization\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"address\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"province\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"employeeCount\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"users\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"OrganizationToUser\"},{\"name\":\"invitations\",\"kind\":\"object\",\"type\":\"Invitation\",\"relationName\":\"InvitationToOrganization\"}],\"dbName\":null},\"Invitation\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"token\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"organizationId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"organization\",\"kind\":\"object\",\"type\":\"Organization\",\"relationName\":\"InvitationToOrganization\"},{\"name\":\"role\",\"kind\":\"enum\",\"type\":\"UserRole\"},{\"name\":\"expiresAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"isUsed\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null},\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"firstName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"lastName\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"role\",\"kind\":\"enum\",\"type\":\"UserRole\"},{\"name\":\"organizationId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"organization\",\"kind\":\"object\",\"type\":\"Organization\",\"relationName\":\"OrganizationToUser\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.parameterizationSchema = {
-  strings: JSON.parse("[]"),
-  graph: "AAAA"
+  strings: JSON.parse("[\"where\",\"orderBy\",\"cursor\",\"organization\",\"users\",\"invitations\",\"_count\",\"Organization.findUnique\",\"Organization.findUniqueOrThrow\",\"Organization.findFirst\",\"Organization.findFirstOrThrow\",\"Organization.findMany\",\"data\",\"Organization.createOne\",\"Organization.createMany\",\"Organization.createManyAndReturn\",\"Organization.updateOne\",\"Organization.updateMany\",\"Organization.updateManyAndReturn\",\"create\",\"update\",\"Organization.upsertOne\",\"Organization.deleteOne\",\"Organization.deleteMany\",\"having\",\"_avg\",\"_sum\",\"_min\",\"_max\",\"Organization.groupBy\",\"Organization.aggregate\",\"Invitation.findUnique\",\"Invitation.findUniqueOrThrow\",\"Invitation.findFirst\",\"Invitation.findFirstOrThrow\",\"Invitation.findMany\",\"Invitation.createOne\",\"Invitation.createMany\",\"Invitation.createManyAndReturn\",\"Invitation.updateOne\",\"Invitation.updateMany\",\"Invitation.updateManyAndReturn\",\"Invitation.upsertOne\",\"Invitation.deleteOne\",\"Invitation.deleteMany\",\"Invitation.groupBy\",\"Invitation.aggregate\",\"User.findUnique\",\"User.findUniqueOrThrow\",\"User.findFirst\",\"User.findFirstOrThrow\",\"User.findMany\",\"User.createOne\",\"User.createMany\",\"User.createManyAndReturn\",\"User.updateOne\",\"User.updateMany\",\"User.updateManyAndReturn\",\"User.upsertOne\",\"User.deleteOne\",\"User.deleteMany\",\"User.groupBy\",\"User.aggregate\",\"AND\",\"OR\",\"NOT\",\"id\",\"firstName\",\"lastName\",\"email\",\"password\",\"UserRole\",\"role\",\"organizationId\",\"createdAt\",\"updatedAt\",\"equals\",\"in\",\"notIn\",\"lt\",\"lte\",\"gt\",\"gte\",\"not\",\"contains\",\"startsWith\",\"endsWith\",\"token\",\"expiresAt\",\"isUsed\",\"name\",\"address\",\"province\",\"employeeCount\",\"every\",\"some\",\"none\",\"is\",\"isNot\",\"connectOrCreate\",\"upsert\",\"createMany\",\"set\",\"disconnect\",\"delete\",\"connect\",\"updateMany\",\"deleteMany\",\"increment\",\"decrement\",\"multiply\",\"divide\"]"),
+  graph: "rAEcMAsEAABnACAFAABoACA_AABjADBAAAAOABBBAABjADBCAQAAAAFKQABmACFaAQBkACFbAQBkACFcAQBkACFdAgBlACEBAAAAAQAgDQMAAGwAID8AAG0AMEAAAAMAEEEAAG0AMEIBAGQAIUMBAGQAIUQBAGQAIUUBAGQAIUYBAGQAIUgAAGpIIkkBAGQAIUpAAGYAIUtAAGYAIQEDAACgAQAgDQMAAGwAID8AAG0AMEAAAAMAEEEAAG0AMEIBAAAAAUMBAGQAIUQBAGQAIUUBAAAAAUYBAGQAIUgAAGpIIkkBAGQAIUpAAGYAIUtAAGYAIQMAAAADACABAAAEADACAAAFACAMAwAAbAAgPwAAaQAwQAAABwAQQQAAaQAwQgEAZAAhRQEAZAAhSAAAakgiSQEAZAAhSkAAZgAhVwEAZAAhWEAAZgAhWSAAawAhAQMAAKABACAMAwAAbAAgPwAAaQAwQAAABwAQQQAAaQAwQgEAAAABRQEAZAAhSAAAakgiSQEAZAAhSkAAZgAhVwEAAAABWEAAZgAhWSAAawAhAwAAAAcAIAEAAAgAMAIAAAkAIAEAAAADACABAAAABwAgAQAAAAEAIAsEAABnACAFAABoACA_AABjADBAAAAOABBBAABjADBCAQBkACFKQABmACFaAQBkACFbAQBkACFcAQBkACFdAgBlACECBAAAngEAIAUAAJ8BACADAAAADgAgAQAADwAwAgAAAQAgAwAAAA4AIAEAAA8AMAIAAAEAIAMAAAAOACABAAAPADACAAABACAIBAAAnAEAIAUAAJ0BACBCAQAAAAFKQAAAAAFaAQAAAAFbAQAAAAFcAQAAAAFdAgAAAAEBDAAAEwAgBkIBAAAAAUpAAAAAAVoBAAAAAVsBAAAAAVwBAAAAAV0CAAAAAQEMAAAVADABDAAAFQAwCAQAAIIBACAFAACDAQAgQgEAcQAhSkAAcwAhWgEAcQAhWwEAcQAhXAEAcQAhXQIAgQEAIQIAAAABACAMAAAYACAGQgEAcQAhSkAAcwAhWgEAcQAhWwEAcQAhXAEAcQAhXQIAgQEAIQIAAAAOACAMAAAaACACAAAADgAgDAAAGgAgAwAAAAEAIBMAABMAIBQAABgAIAEAAAABACABAAAADgAgBQYAAHwAIBkAAH0AIBoAAIABACAbAAB_ACAcAAB-ACAJPwAAXwAwQAAAIQAQQQAAXwAwQgEAUQAhSkAAUwAhWgEAUQAhWwEAUQAhXAEAUQAhXQIAYAAhAwAAAA4AIAEAACAAMBgAACEAIAMAAAAOACABAAAPADACAAABACABAAAACQAgAQAAAAkAIAMAAAAHACABAAAIADACAAAJACADAAAABwAgAQAACAAwAgAACQAgAwAAAAcAIAEAAAgAMAIAAAkAIAkDAAB7ACBCAQAAAAFFAQAAAAFIAAAASAJJAQAAAAFKQAAAAAFXAQAAAAFYQAAAAAFZIAAAAAEBDAAAKQAgCEIBAAAAAUUBAAAAAUgAAABIAkkBAAAAAUpAAAAAAVcBAAAAAVhAAAAAAVkgAAAAAQEMAAArADABDAAAKwAwCQMAAHoAIEIBAHEAIUUBAHEAIUgAAHJIIkkBAHEAIUpAAHMAIVcBAHEAIVhAAHMAIVkgAHkAIQIAAAAJACAMAAAuACAIQgEAcQAhRQEAcQAhSAAAckgiSQEAcQAhSkAAcwAhVwEAcQAhWEAAcwAhWSAAeQAhAgAAAAcAIAwAADAAIAIAAAAHACAMAAAwACADAAAACQAgEwAAKQAgFAAALgAgAQAAAAkAIAEAAAAHACADBgAAdgAgGwAAeAAgHAAAdwAgCz8AAFsAMEAAADcAEEEAAFsAMEIBAFEAIUUBAFEAIUgAAFJIIkkBAFEAIUpAAFMAIVcBAFEAIVhAAFMAIVkgAFwAIQMAAAAHACABAAA2ADAYAAA3ACADAAAABwAgAQAACAAwAgAACQAgAQAAAAUAIAEAAAAFACADAAAAAwAgAQAABAAwAgAABQAgAwAAAAMAIAEAAAQAMAIAAAUAIAMAAAADACABAAAEADACAAAFACAKAwAAdQAgQgEAAAABQwEAAAABRAEAAAABRQEAAAABRgEAAAABSAAAAEgCSQEAAAABSkAAAAABS0AAAAABAQwAAD8AIAlCAQAAAAFDAQAAAAFEAQAAAAFFAQAAAAFGAQAAAAFIAAAASAJJAQAAAAFKQAAAAAFLQAAAAAEBDAAAQQAwAQwAAEEAMAoDAAB0ACBCAQBxACFDAQBxACFEAQBxACFFAQBxACFGAQBxACFIAABySCJJAQBxACFKQABzACFLQABzACECAAAABQAgDAAARAAgCUIBAHEAIUMBAHEAIUQBAHEAIUUBAHEAIUYBAHEAIUgAAHJIIkkBAHEAIUpAAHMAIUtAAHMAIQIAAAADACAMAABGACACAAAAAwAgDAAARgAgAwAAAAUAIBMAAD8AIBQAAEQAIAEAAAAFACABAAAAAwAgAwYAAG4AIBsAAHAAIBwAAG8AIAw_AABQADBAAABNABBBAABQADBCAQBRACFDAQBRACFEAQBRACFFAQBRACFGAQBRACFIAABSSCJJAQBRACFKQABTACFLQABTACEDAAAAAwAgAQAATAAwGAAATQAgAwAAAAMAIAEAAAQAMAIAAAUAIAw_AABQADBAAABNABBBAABQADBCAQBRACFDAQBRACFEAQBRACFFAQBRACFGAQBRACFIAABSSCJJAQBRACFKQABTACFLQABTACEOBgAAVQAgGwAAWgAgHAAAWgAgTAEAAAABTQEAAAAETgEAAAAETwEAAAABUAEAAAABUQEAAAABUgEAAAABUwEAWQAhVAEAAAABVQEAAAABVgEAAAABBwYAAFUAIBsAAFgAIBwAAFgAIEwAAABIAk0AAABICE4AAABICFMAAFdIIgsGAABVACAbAABWACAcAABWACBMQAAAAAFNQAAAAAROQAAAAARPQAAAAAFQQAAAAAFRQAAAAAFSQAAAAAFTQABUACELBgAAVQAgGwAAVgAgHAAAVgAgTEAAAAABTUAAAAAETkAAAAAET0AAAAABUEAAAAABUUAAAAABUkAAAAABU0AAVAAhCEwCAAAAAU0CAAAABE4CAAAABE8CAAAAAVACAAAAAVECAAAAAVICAAAAAVMCAFUAIQhMQAAAAAFNQAAAAAROQAAAAARPQAAAAAFQQAAAAAFRQAAAAAFSQAAAAAFTQABWACEHBgAAVQAgGwAAWAAgHAAAWAAgTAAAAEgCTQAAAEgITgAAAEgIUwAAV0giBEwAAABIAk0AAABICE4AAABICFMAAFhIIg4GAABVACAbAABaACAcAABaACBMAQAAAAFNAQAAAAROAQAAAARPAQAAAAFQAQAAAAFRAQAAAAFSAQAAAAFTAQBZACFUAQAAAAFVAQAAAAFWAQAAAAELTAEAAAABTQEAAAAETgEAAAAETwEAAAABUAEAAAABUQEAAAABUgEAAAABUwEAWgAhVAEAAAABVQEAAAABVgEAAAABCz8AAFsAMEAAADcAEEEAAFsAMEIBAFEAIUUBAFEAIUgAAFJIIkkBAFEAIUpAAFMAIVcBAFEAIVhAAFMAIVkgAFwAIQUGAABVACAbAABeACAcAABeACBMIAAAAAFTIABdACEFBgAAVQAgGwAAXgAgHAAAXgAgTCAAAAABUyAAXQAhAkwgAAAAAVMgAF4AIQk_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_AACXAQAwQAAAmAEAEEEAAJcBADBCAQBkACFDAQBkACFEAQBkACFFAQBkACFGAQBkACFIAABqSCJJAQBkACFKQABmACFLQABmACEIQgEAcQAhQwEAcQAhRAEAcQAhRQEAcQAhRgEAcQAhSAAAckgiSkAAcwAhS0AAcwAhCEIBAHEAIUMBAHEAIUQBAHEAIUUBAHEAIUYBAHEAIUgAAHJIIkpAAHMAIUtAAHMAIQhCAQAAAAFDAQAAAAFEAQAAAAFFAQAAAAFGAQAAAAFIAAAASAJKQAAAAAFLQAAAAAEEEwAAkAEAMGMAAJEBADBlAACTAQAgaQAAlAEAMAQTAACEAQAwYwAAhQEAMGUAAIcBACBpAACIAQAwAAACBAAAngEAIAUAAJ8BACAIQgEAAAABQwEAAAABRAEAAAABRQEAAAABRgEAAAABSAAAAEgCSkAAAAABS0AAAAABB0IBAAAAAUUBAAAAAUgAAABIAkpAAAAAAVcBAAAAAVhAAAAAAVkgAAAAAQcEAACcAQAgQgEAAAABSkAAAAABWgEAAAABWwEAAAABXAEAAAABXQIAAAABAgAAAAEAIBMAAKMBACADAAAADgAgEwAAowEAIBQAAKcBACAJAAAADgAgBAAAggEAIAwAAKcBACBCAQBxACFKQABzACFaAQBxACFbAQBxACFcAQBxACFdAgCBAQAhBwQAAIIBACBCAQBxACFKQABzACFaAQBxACFbAQBxACFcAQBxACFdAgCBAQAhBwUAAJ0BACBCAQAAAAFKQAAAAAFaAQAAAAFbAQAAAAFcAQAAAAFdAgAAAAECAAAAAQAgEwAAqAEAIAMAAAAOACATAACoAQAgFAAArAEAIAkAAAAOACAFAACDAQAgDAAArAEAIEIBAHEAIUpAAHMAIVoBAHEAIVsBAHEAIVwBAHEAIV0CAIEBACEHBQAAgwEAIEIBAHEAIUpAAHMAIVoBAHEAIVsBAHEAIVwBAHEAIV0CAIEBACEDBAYCBQoDBgAEAQMAAQEDAAECBAsABQwAAAAABQYACRkAChoACxsADBwADQAAAAAABQYACRkAChoACxsADBwADQEDAAEBAwABAwYAEhsAExwAFAAAAAMGABIbABMcABQBAwABAQMAAQMGABkbABocABsAAAADBgAZGwAaHAAbBwIBCA0BCRABChEBCxIBDRQBDhYFDxcGEBkBERsFEhwHFR0BFh4BFx8FHSIIHiMOHyQDICUDISYDIicDIygDJCoDJSwFJi0PJy8DKDEFKTIQKjMDKzQDLDUFLTgRLjkVLzoCMDsCMTwCMj0CMz4CNEACNUIFNkMWN0UCOEcFOUgXOkkCO0oCPEsFPU4YPk8c"
 }
 config.compilerWasm = {
   getRuntime: async () => require('./query_compiler_fast_bg.js'),
