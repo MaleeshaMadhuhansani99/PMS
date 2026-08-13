@@ -1,43 +1,199 @@
 "use client";
 
-import { redirect } from "next/dist/client/components/navigation";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function RegisterOrganizationPage() {
+  const router = useRouter();
+
+  const [formData, setFormData] = useState({
+    organizationName: "",
+    address: "",
+    province: "",
+    country: "",
+    employeeCount: "",
+    adminEmail: "",
+  });
+
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    // Remove error when user starts entering the field
+    setErrors((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
+  };
+
   const handleRegisterOrganization = () => {
-    try {
-      // Simulate successful registration
-      const isRegistrationSuccessful = true; // Replace with actual registration logic
-    } catch (error) {
-      console.error("Error during registration:", error);
+    const newErrors: Record<string, string> = {};
+
+    if (!formData.organizationName.trim()) {
+      newErrors.organizationName =
+        "Organization name is required.";
     }
-    redirect("/auth/login");
-  }
+
+    if (!formData.address.trim()) {
+      newErrors.address = "Address is required.";
+    }
+
+    if (!formData.province.trim()) {
+      newErrors.province = "Province is required.";
+    }
+
+    if (!formData.country.trim()) {
+      newErrors.country = "Country is required.";
+    }
+
+    if (!formData.employeeCount.trim()) {
+      newErrors.employeeCount =
+        "Employee count is required.";
+    }
+
+    if (!formData.adminEmail.trim()) {
+      newErrors.adminEmail =
+        "Admin email address is required.";
+    }
+
+    setErrors(newErrors);
+
+    // Stop if there are validation errors
+    if (Object.keys(newErrors).length > 0) {
+      return;
+    }
+
+    try {
+
+      console.log("Form data:", formData);
+
+      router.push("/auth/login");
+    } catch (error) {
+      console.error(
+        "Error during registration:",
+        error
+      );
+    }
+  };
+
   return (
     <div className="flex items-center justify-center h-screen bg-[#f3b2f5]">
       <div className="w-1/3 bg-[#f7d4fa] p-6 rounded-xl shadow-2xl">
         <h1 className="text-xl font-bold mb-4 text-[#6e2169]">
           Register Organization
         </h1>
-        <label className="block mb-2 text-[#6e2169]">Organization Name</label>
+
+        {/* Organization Name */}
+        <label className="block mb-2 text-[#6e2169]">
+          Organization Name
+        </label>
+
         <input
-          className="w-full border p-2 mb-3 text-[#6e2169]"
+          name="organizationName"
+          value={formData.organizationName}
+          onChange={handleChange}
+          className="w-full border p-2 mb-1 text-[#6e2169]"
           placeholder="Enter Organization Name..."
         />
 
-        <label className="block mb-2 text-[#6e2169]">Email</label>
+        {errors.organizationName && (
+          <p className="text-red-600 text-sm mb-3">
+            {errors.organizationName}
+          </p>
+        )}
+
+        {/* Address */}
+        <label className="block mb-2 text-[#6e2169]">
+          Address
+        </label>
+
         <input
-          className="w-full border p-2 mb-3 text-[#6e2169]"
-          placeholder="Enter Email...."
-        />
-        <label className="block mb-2 text-[#6e2169]">Password</label>
-        <input
-          className="w-full border p-2 mb-3 text-[#6e2169]"
-          placeholder="Enter Password..."
-          type="password"
+          name="address"
+          value={formData.address}
+          onChange={handleChange}
+          className="w-full border p-2 mb-1 text-[#6e2169]"
+          placeholder="Enter Address..."
         />
 
-        <button className="w-full bg-blue-600 text-white p-2 rounded mb-3 hover:bg-blue-700 transition-colors cursor-pointer" onClick={handleRegisterOrganization}>
-          Create Organization 
+        {errors.address && (
+          <p className="text-red-600 text-sm mb-3">
+            {errors.address}
+          </p>
+        )}
+
+        {/* Province */}
+        <label className="block mb-2 text-[#6e2169]">
+          Province
+        </label>
+
+        <input
+          name="province"
+          value={formData.province}
+          onChange={handleChange}
+          className="w-full border p-2 mb-1 text-[#6e2169]"
+          placeholder="Enter Province..."
+        />
+
+        {errors.province && (
+          <p className="text-red-600 text-sm mb-3">
+            {errors.province}
+          </p>
+        )}
+
+        {/* Country */}
+        <label className="block mb-2 text-[#6e2169]">
+          Country
+        </label>
+
+        <input
+          name="country"
+          value={formData.country}
+          onChange={handleChange}
+          className="w-full border p-2 mb-1 text-[#6e2169]"
+          placeholder="Enter Country..."
+        />
+
+        {errors.country && (
+          <p className="text-red-600 text-sm mb-3">
+            {errors.country}
+          </p>
+        )}
+
+        {/* Employee Count */}
+        <label className="block mb-2 text-[#6e2169]">
+          Employee Count
+        </label>
+
+        <input
+          name="employeeCount"
+          value={formData.employeeCount}
+          onChange={handleChange}
+          type="number"
+          min="1"
+          className="w-full border p-2 mb-1 text-[#6e2169]"
+          placeholder="Enter Employee Count..."
+        />
+
+        {errors.employeeCount && (
+          <p className="text-red-600 text-sm mb-3">
+            {errors.employeeCount}
+          </p>
+        )}
+
+        <button
+          type="button"
+          onClick={handleRegisterOrganization}
+          className="w-full bg-blue-600 text-white p-2 rounded mb-3 hover:bg-blue-700 transition-colors cursor-pointer"
+        >
+          Create Organization
         </button>
       </div>
     </div>

@@ -14,6 +14,7 @@ model Organization {
   name            String
   address         String
   province        String
+  country         String?
   employeeCount   Int
 
   createdAt       DateTime @default(now())
