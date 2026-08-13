@@ -1,34 +1,24 @@
-"use client";
+'use client'
 
-import { useAppDispatch, useAppSelector } from "@/src/store/hooks";
-import { loginSuccess } from "@/src/store/slices/authSlice";
-import { useRouter } from "next/navigation";
+import {useAppDispatch, useAppSelector} from '@/src/store/hooks'
+import {loginSuccess} from '@/src/store/slices/authSlice'
+import {useRouter} from 'next/navigation'
 
 export default function RegisterOrganizationBtn() {
-  const router = useRouter();
+  const router = useRouter()
 
-const dispatch = useAppDispatch();
+  const dispatch = useAppDispatch()
 
-  const auth = useAppSelector((state) => state.auth);
+  const auth = useAppSelector((state) => state.auth)
 
   function userData() {
-    console.log("User Data:", auth.user);
-    console.log("Token:", auth.token);
-    console.log("Is Authenticated:", auth.isAuthenticated);
+    console.log('User Data:', auth.user)
+    console.log('Token:', auth.token)
+    console.log('Is Authenticated:', auth.isAuthenticated)
   }
 
-  function handleLogin() {
-    dispatch(
-      loginSuccess({
-        user: {
-          id: "1",
-          email: "test@test.com",
-          role: "ADMIN",
-        },
-        token: "abc123",
-      })
-    );
-    userData();
+  function handleRegisterOrganization() {
+    router.push('../app/auth/register-organization')
   }
 
   return (
@@ -39,10 +29,10 @@ const dispatch = useAppDispatch();
     //   Register Organization
     // </button>
     <button
-        onClick={handleLogin}    
-        className="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700 transition-colors"
+      onClick={() => router.push('/auth/register-organization')}
+      className="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700 transition-colors cursor-pointer"
     >
-        Register Organization
-      </button> 
-  );
+      Register Organization
+    </button>
+  )
 }

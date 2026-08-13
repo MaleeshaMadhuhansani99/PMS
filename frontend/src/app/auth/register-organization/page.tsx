@@ -1,4 +1,17 @@
+"use client";
+
+import { redirect } from "next/dist/client/components/navigation";
+
 export default function RegisterOrganizationPage() {
+  const handleRegisterOrganization = () => {
+    try {
+      // Simulate successful registration
+      const isRegistrationSuccessful = true; // Replace with actual registration logic
+    } catch (error) {
+      console.error("Error during registration:", error);
+    }
+    redirect("/auth/login");
+  }
   return (
     <div className="flex items-center justify-center h-screen bg-[#f3b2f5]">
       <div className="w-1/3 bg-[#f7d4fa] p-6 rounded-xl shadow-2xl">
@@ -23,8 +36,8 @@ export default function RegisterOrganizationPage() {
           type="password"
         />
 
-        <button className="w-full bg-blue-600 text-white p-2 rounded mb-3 hover:bg-blue-700 transition-colors">
-          Create Organization
+        <button className="w-full bg-blue-600 text-white p-2 rounded mb-3 hover:bg-blue-700 transition-colors cursor-pointer" onClick={handleRegisterOrganization}>
+          Create Organization 
         </button>
       </div>
     </div>

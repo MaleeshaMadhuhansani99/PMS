@@ -1,3 +1,5 @@
+"use client";
+
 import RegisterOrganizationBtn from "@/src/component/buttons/register-organization-btn";
 
 export default function LoginPage() {
@@ -18,10 +20,10 @@ export default function LoginPage() {
           placeholder="Enter Password..."
           type="password"
         />
-        <button className="w-full bg-blue-600 text-white p-2 rounded mb-3 hover:bg-blue-700 transition-colors">
+        <button className="w-full bg-blue-600 text-white p-2 rounded mb-3 hover:bg-blue-700 transition-colors cursor-pointer">
           Login
         </button>
-        <RegisterOrganizationBtn />
+         <RegisterOrganizationBtn />
       </div>
     </div>
   ); 
