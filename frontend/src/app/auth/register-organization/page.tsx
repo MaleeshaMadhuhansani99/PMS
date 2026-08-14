@@ -2,9 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { createOrganization } from "@/src/store/slices/orgSlice";
+import { useAppDispatch, useAppSelector } from "@/src/store/hooks";
 
 export default function RegisterOrganizationPage() {
   const router = useRouter();
+  const dispatch = useAppDispatch();
 
   const [formData, setFormData] = useState({
     organizationName: "",
@@ -12,8 +15,16 @@ export default function RegisterOrganizationPage() {
     province: "",
     country: "",
     employeeCount: "",
-    adminEmail: "",
   });
+
+  const {
+  loading,
+  success,
+  error: apiError,
+  organizationId,
+} = useAppSelector(
+  (state) => state.organization
+);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -34,7 +45,7 @@ export default function RegisterOrganizationPage() {
     }));
   };
 
-  const handleRegisterOrganization = () => {
+  const handleRegisterOrganization = async () => {
     const newErrors: Record<string, string> = {};
 
     if (!formData.organizationName.trim()) {
@@ -59,10 +70,10 @@ export default function RegisterOrganizationPage() {
         "Employee count is required.";
     }
 
-    if (!formData.adminEmail.trim()) {
-      newErrors.adminEmail =
-        "Admin email address is required.";
-    }
+    // if (!formData.adminEmail.trim()) {
+    //   newErrors.adminEmail =
+    //     "Admin email address is required.";
+    // }
 
     setErrors(newErrors);
 
@@ -72,8 +83,17 @@ export default function RegisterOrganizationPage() {
     }
 
     try {
+    await dispatch(
+      createOrganization({
+        name: formData.organizationName,
+        address: formData.address,
+        province: formData.province,
+        country: formData.country,
+        employeeCount: Number(formData.employeeCount)
+      })
+    ).unwrap();
 
-      console.log("Form data:", formData);
+    router.push("/auth/login");
 
       router.push("/auth/login");
     } catch (error) {

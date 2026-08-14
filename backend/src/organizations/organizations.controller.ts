@@ -8,7 +8,8 @@ export class OrganizationsController {
     private readonly organizationsService: OrganizationsService,
   ) {}
 
-  @Post()
+  
+  @Post('create')
   create(
     @Body() createOrganizationDto: CreateOrganizationDto,
   ) {

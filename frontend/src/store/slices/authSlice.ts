@@ -1,16 +1,6 @@
+import { AuthState } from "@/src/types/auth";
+import { User } from "@/src/types/user";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-
-interface User {
-  id: string;
-  email: string;
-  role: string;
-}
-
-interface AuthState {
-  user: User | null;
-  token: string | null;
-  isAuthenticated: boolean;
-}
 
 const initialState: AuthState = {
   user: null,
